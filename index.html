@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspire One Fitness | Gym, PT Academy & Supplements</title>
+<meta name="description" content="Aspire One Fitness — gym, real transformations, Warriors HQ PT Academy and premium supplements. Train with us in person.">
+<style>
+  :root{
+    --bg:#0c0c0e;
+    --bg2:#141417;
+    --card:#1b1b20;
+    --accent:#e63946;
+    --accent2:#f4aE1B;
+    --text:#f2f2f2;
+    --muted:#9a9aa3;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:800;letter-spacing:-.5px;text-transform:uppercase}
+  section{padding:90px 6%;max-width:1200px;margin:0 auto}
+  .tag{display:inline-block;background:rgba(230,57,70,.15);color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+  .section-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px}
+  .section-sub{color:var(--muted);max-width:640px;margin-bottom:48px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(12,12,14,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .logo{font-size:1.3rem;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:.9rem;font-weight:600}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;font-weight:700;font-size:.9rem;transition:transform .15s,background .2s}
+  .nav-cta:hover{background:#c92f3c;transform:translateY(-1px)}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:120px 6% 60px;max-width:1200px;margin:0 auto;position:relative}
+  header::before{content:"";position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(ellipse at 20% 20%,rgba(230,57,70,.18),transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(244,174,27,.10),transparent 50%),
+    var(--bg)}
+  .hero-title{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin-bottom:20px}
+  .hero-title em{font-style:normal;color:var(--accent)}
+  .hero-sub{color:var(--muted);font-size:1.15rem;max-width:560px;margin-bottom:36px}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{padding:15px 32px;border-radius:10px;font-weight:700;font-size:1rem;transition:transform .15s,box-shadow .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(230,57,70,.35)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+  .stat b{display:block;font-size:2rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* CARDS / GRIDS */
+  .grid{display:grid;gap:24px}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:32px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(230,57,70,.4)}
+  .card .icon{font-size:2rem;margin-bottom:16px}
+  .card h3{font-size:1.15rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* TRANSFORMATIONS */
+  .transform-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden}
+  .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(135deg,#232329,#17171b)}
+  .ph .big{font-size:2.5rem}
+  .transform-card .meta{padding:20px 24px}
+  .transform-card .meta b{display:block;font-size:1.05rem;margin-bottom:4px}
+  .transform-card .meta span{color:var(--accent);font-size:.85rem;font-weight:700}
+  .transform-card .meta p{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+  /* ACADEMY */
+  .academy{background:linear-gradient(135deg,rgba(230,57,70,.12),rgba(244,174,27,.06));border:1px solid rgba(230,57,70,.25);border-radius:20px;padding:56px 48px}
+  .academy-flex{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+  .academy-text{flex:1 1 380px}
+  .academy-list{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}
+  .academy-list li{list-style:none;background:rgba(0,0,0,.3);border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:.95rem}
+  .academy-list li::before{content:"✓";color:var(--accent);font-weight:900}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+  .contact-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:28px}
+  .contact-card h3{font-size:1rem;color:var(--accent);margin-bottom:8px}
+  .contact-card p{color:var(--muted);font-size:.95rem}
+  .contact-card a{color:var(--text);font-weight:600}
+  .contact-card a:hover{color:var(--accent)}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 6%;text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);text-decoration:underline}
+  footer a:hover{color:var(--text)}
+
+  @media(max-width:760px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);padding:24px 6%;gap:18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-links.open{display:flex}
+    .burger{display:block}
+    .academy{padding:40px 28px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Aspire <span>One</span></a>
+  <button class="burger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+  <div class="nav-links">
+    <a href="#gym">The Gym</a>
+    <a href="#transformations">Transformations</a>
+    <a href="#academy">PT Academy</a>
+    <a href="#supplements">Supplements</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Join Us</a>
+</nav>
+
+<header>
+  <span class="tag">Train In Person · Real Results</span>
+  <h1 class="hero-title">Where Ambition<br>Becomes <em>Achievement</em></h1>
+  <p class="hero-sub">Aspire One Fitness is more than a gym — it's a community built on hard work, real transformations and coaching that actually delivers.</p>
+  <div class="btn-row">
+    <a href="#contact" class="btn btn-primary">Start Your Journey</a>
+    <a href="#transformations" class="btn btn-ghost">See Transformations</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>500+</b><span>Members Trained</span></div>
+    <div class="stat"><b>100+</b><span>Transformations</span></div>
+    <div class="stat"><b>7 Days</b><span>Open Every Week</span></div>
+  </div>
+</header>
+
+<section id="gym">
+  <span class="tag">The Gym</span>
+  <h2 class="section-title">Built For Serious Training</h2>
+  <p class="section-sub">Everything you need under one roof — free weights, machines, functional zones and a community that pushes you further.</p>
+  <div class="grid grid-4">
+    <div class="card"><div class="icon">🏋️</div><h3>Free Weights</h3><p>Full dumbbell and barbell range, squat racks and lifting platforms.</p></div>
+    <div class="card"><div class="icon">⚙️</div><h3>Machines & Cardio</h3><p>Modern resistance machines and cardio equipment for every goal.</p></div>
+    <div class="card"><div class="icon">🥊</div><h3>Functional Zone</h3><p>Sled track, bags, kettlebells and space for conditioning work.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Community</h3><p>A supportive environment where beginners and athletes train side by side.</p></div>
+  </div>
+</section>
+
+<section id="transformations">
+  <span class="tag">Results</span>
+  <h2 class="section-title">Real Transformations</h2>
+  <p class="section-sub">Our members put in the work — here's the proof. Every result achieved through consistent training and coaching at Aspire One.</p>
+  <div class="grid grid-3">
+    <div class="transform-card">
+      <div class="ph"><span class="big">📸</span>Before / After Photo</div>
+      <div class="meta"><b>Member Name</b><span>-18kg in 6 months</span><p>Short quote about their journey goes here.</p></div>
+    </div>
+    <div class="transform-card">
+      <div class="ph"><span class="big">📸</span>Before / After Photo</div>
+      <div class="meta"><b>Member Name</b><span>+8kg lean muscle</span><p>Short quote about their journey goes here.</p></div>
+    </div>
+    <div class="transform-card">
+      <div class="ph"><span class="big">📸</span>Before / After Photo</div>
+      <div class="meta"><b>Member Name</b><span>Complete body recomposition</span><p>Short quote about their journey goes here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="academy">
+  <div class="academy">
+    <div class="academy-flex">
+      <div class="academy-text">
+        <span class="tag">Warriors HQ</span>
+        <h2 class="section-title">PT Academy</h2>
+        <p style="color:var(--muted);margin-bottom:20px">The Warriors HQ PT Academy turns passionate trainers into elite coaches. Learn programming, nutrition, client management and the business of personal training — taught by coaches who do it every day.</p>
+        <a href="#contact" class="btn btn-primary">Apply To The Academy</a>
+      </div>
+      <ul class="academy-list">
+        <li>Hands-on coaching experience on the gym floor</li>
+        <li>Programming & nutrition fundamentals</li>
+        <li>Client acquisition & business skills</li>
+        <li>Mentorship from experienced PTs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="supplements">
+  <span class="tag">Fuel</span>
+  <h2 class="section-title">Supplements</h2>
+  <p class="section-sub">Quality supplements available in-house — picked and used by our own coaches. Ask at the front desk.</p>
+  <div class="grid grid-4">
+    <div class="card"><div class="icon">🥤</div><h3>Protein</h3><p>Whey and vegan options to hit your daily targets.</p></div>
+    <div class="card"><div class="icon">⚡</div><h3>Pre-Workout</h3><p>Clean energy and focus for your hardest sessions.</p></div>
+    <div class="card"><div class="icon">💊</div><h3>Creatine</h3><p>The most proven supplement for strength and performance.</p></div>
+    <div class="card"><div class="icon">🌿</div><h3>Health & Recovery</h3><p>Vitamins, omega-3s and recovery essentials.</p></div>
+  </div>
+</section>
+
+<section id="more">
+  <span class="tag">And More</span>
+  <h2 class="section-title">Everything Else We Do</h2>
+  <p class="section-sub">Aspire One is a full fitness hub — not just a place to lift.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="icon">🎯</div><h3>1-to-1 Personal Training</h3><p>Tailored coaching with a dedicated PT to reach your goals faster.</p></div>
+    <div class="card"><div class="icon">👥</div><h3>Group Sessions</h3><p>High-energy group training that keeps you accountable.</p></div>
+    <div class="card"><div class="icon">🍎</div><h3>Nutrition Coaching</h3><p>Practical meal guidance that fits your lifestyle — no fad diets.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="tag">Get In Touch</span>
+  <h2 class="section-title">Visit Us</h2>
+  <p class="section-sub">We operate in person — come down, meet the team and start training.</p>
+  <div class="contact-grid">
+    <div class="contact-card"><h3>Location</h3><p>[Gym address goes here]<br>[City, Postcode]</p></div>
+    <div class="contact-card"><h3>Contact</h3><p><a href="mailto:aspire1official@gmail.com">aspire1official@gmail.com</a><br>[Phone number]</p></div>
+    <div class="contact-card"><h3>Opening Hours</h3><p>Mon–Fri: [hours]<br>Sat–Sun: [hours]</p></div>
+    <div class="contact-card"><h3>Follow Us</h3><p><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">TikTok</a></p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> Aspire One Fitness. All rights reserved.</p>
+  <p style="margin-top:8px"><a href="privacy.html">Privacy Policy</a> · <a href="mailto:aspire1official@gmail.com">Support</a></p>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
